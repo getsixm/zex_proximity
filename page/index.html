@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- The style of every screen is in zexframework. Without it: the copy that is here. -->
+<link rel="stylesheet" href="https://cfx-nui-zexframework/style/pose.css" onerror="this.onerror = null; this.href = 'pose.css'"><script src="pose.js"></script>
+<style>
+  /* The voice of zex_hud, for a server without it: same drawing, same bottom line, next to the minimap. All of it is in pose.css. */
+  #card { left: calc(var(--d) + 1.2vh); opacity: 0; transition: opacity .22s linear; }
+  #card.on { opacity: 1; }
+  #card.bottom-center { left: 50%; translate: -50%; }
+</style>
+</head>
+<body>
+<div id="card" class="t-voix"></div>
+<script>
+  const card = document.getElementById('card');
+  addEventListener('message', ({ data }) => {
+    if (data?.action === 'hide') card.classList.remove('on');
+    else if (data?.action === 'show') { voix(card, data); card.classList.add('on'); }   // voix: in pose.js
+  });
+  fetch(`https://${GetParentResourceName()}/ready`, { method: 'POST', body: '{}' }).then(r => r.json()).then(s => {
+    document.documentElement.lang = s.lang;
+    card.classList.toggle('bottom-center', s.position === 'bottom-center');
+  });
+</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Talk to the players around you: whisper, talk or shout. The voice fades with the distance and comes from the side of the player who talks. The radio and the phone are ready for your other scripts. It needs no other resource, not even zexframework.
 
-A resource for [ZexM](https://getzexm.com) servers. Version `1.0.7`, the one that comes with ZexM 0.4.2. It is public and you can modify it: see [the license](#license).
+A resource for [ZexM](https://getzexm.com) servers. Version `1.0.7`, the one that comes with ZexM 0.4.4. It is public and you can modify it: see [the license](#license).
 
 > [!WARNING]
 > The ZEX resources are still in beta. Names and settings can change between two versions.
@@ -103,7 +103,7 @@ local v = exports.zex_proximity:GetVoice()
 | `config.lua` | |
 |---|---|
 | `Enabled` | `false`: this resource does nothing |
-| `Language` | one language for all; `nil`: the one of each player |
+| `Language` | without zexframework only (with it: its own, `Config.Language`). One language for all; `nil`: the one of each player |
 | `TalkKey`, `RangeKey` | the keys at the start |
 | `Ranges`, `StartRange` | the distances, and the one when a player arrives |
 | `DeadCanTalk` | |

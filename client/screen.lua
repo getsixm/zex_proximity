@@ -5,7 +5,7 @@ local show = Config.Indicator.show
 local ready, untilTime, shown = false, 0, nil
 
 RegisterNUICallback('ready', function(_, answer)
-  answer({ position = Config.Indicator.position, lang = Config.Language or SixM.GetLanguage and SixM.GetLanguage() or 'en' })
+  answer({ position = Config.Indicator.position, lang = Language() })
   ready, shown = true, nil
   MinimapPlace(true)   -- a page that has just loaded knows no place yet
   Refresh()

@@ -92,6 +92,13 @@ end, { debit = 10 })
 exports('setPlayerRadio', function(src, n) return put(src, 'radio', tonumber(n) or 0) end)
 exports('setPlayerCall', function(src, n)
   n = tonumber(n) or 0
+  -- Your server scripts open this call: a player who was already waiting in it, alone, would hear everything.
+  local room = rooms.call[n]
+  if room and not room.server then
+    local others = {}
+    for id in pairs(room.members) do if id ~= tonumber(src) then others[#others + 1] = id end end
+    for _, id in ipairs(others) do put(id, 'call', 0) end
+  end
   local ok = put(src, 'call', n)
   if ok and rooms.call[n] then rooms.call[n].server = true end
   return ok

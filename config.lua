@@ -2,7 +2,7 @@
 Config = {}
 
 Config.Enabled = true
-Config.Language = nil          -- nil: the language of each player. Or 'en', 'fr'… (the names in texts.lua)
+Config.Language = nil          -- without zexframework only (with it: its Config.Language). nil: the language of each player. Or 'en', 'fr'… (the names in texts.lua)
 
 -- The keys at the start. Each player can choose their own, kept on their PC.
 -- With 6m_voix 0, the game keeps them all.

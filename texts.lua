@@ -1,4 +1,5 @@
--- The words, in the 24 languages of the launcher. The language: Config.Language, else the one of the player, else English.
+-- The words, in the 24 languages of the launcher. The language: the one of zexframework if it is there,
+-- else Config.Language, else the one of the player, else English.
 local WORDS = {
   en = {
     volume = 'Volume of the voices (%)',
@@ -531,8 +532,12 @@ local WORDS = {
 }
 
 -- SixM.GetLanguage() gives 'fr', 'pt', 'pt-PT', 'zh-Hans'… A missing word is said in English.
+function Language()
+  local server = GetConvar('zex_language', '')   -- zexframework: one language for all its scripts
+  return server ~= '' and server or tostring(Config.Language or SixM and SixM.GetLanguage and SixM.GetLanguage() or 'en')
+end
 function Text(name, ...)
-  local lang = tostring(Config.Language or SixM and SixM.GetLanguage and SixM.GetLanguage() or 'en')
+  local lang = Language()
   local text = (WORDS[lang] or WORDS[lang:match('^%a+')] or WORDS.en)[name] or WORDS.en[name] or name
   if select('#', ...) == 0 then return text end
   local ok, r = pcall(string.format, text, ...)

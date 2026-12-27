@@ -531,10 +531,10 @@ local WORDS = {
   },
 }
 
--- SixM.GetLanguage() gives 'fr', 'pt', 'pt-PT', 'zh-Hans'… A missing word is said in English.
+-- ZexM.GetLanguage() gives 'fr', 'pt', 'pt-PT', 'zh-Hans'… A missing word is said in English.
 function Language()
   local server = GetConvar('zex_language', '')   -- zexframework: one language for all its scripts
-  return server ~= '' and server or tostring(Config.Language or SixM and SixM.GetLanguage and SixM.GetLanguage() or 'en')
+  return server ~= '' and server or tostring(Config.Language or ZexM and ZexM.GetLanguage and ZexM.GetLanguage() or 'en')
 end
 function Text(name, ...)
   local lang = Language()

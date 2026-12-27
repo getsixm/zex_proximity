@@ -36,10 +36,10 @@ function RefreshVoice()
     if held.talk and Voice.call ~= 0 then want[Voice.call] = true end
   end
   for channel in pairs(open) do
-    if not want[channel] then SixM.SetVoiceTalking(false, channel) open[channel] = nil end
+    if not want[channel] then ZexM.SetVoiceTalking(false, channel) open[channel] = nil end
   end
   for channel in pairs(want) do
-    if not open[channel] and SixM.SetVoiceTalking(true, channel) then open[channel] = true end
+    if not open[channel] and ZexM.SetVoiceTalking(true, channel) then open[channel] = true end
   end
 end
 
@@ -52,7 +52,7 @@ local function key(name, down)
   end
   RefreshVoice()
   if not down then return end
-  tellMicrophone(SixM.GetVoiceState())
+  tellMicrophone(ZexM.GetVoiceState())
   -- The engine only allows the microphone on the turn after the press: until it opens, ask again, for half a second.
   local press = pressed
   CreateThread(function()
@@ -102,7 +102,7 @@ local bound = {}
 -- Taken only when it is of use: the voice of the server is on, and for the radio, the player is in a channel.
 -- An empty name gives the key back to the game. ZexM still knows it, so the player can choose it at any time.
 function BindKeys()
-  local on = SixM.GetVoiceState() ~= 'off'
+  local on = ZexM.GetVoiceState() ~= 'off'
   local horn = StartVehicleHorn and GetConvar('6m_voiture_script', '0') == '1'
   for name, k in pairs(KEYS) do
     local want = on and (name ~= 'radio' or Config.Radio.enabled and Voice.radio ~= 0) and (name ~= 'horn' or horn) or false
@@ -111,7 +111,7 @@ function BindKeys()
       bound[name] = want
       RegisterKeyMapping(k.command, Text(k.text), 'keyboard', want and k.key or '')
       -- vodka gives U a meaning of its own, half a trigger: hidden from the game, the horn never brakes.
-      if name == 'horn' and SixM.SetKeyMappingHidden then SixM.SetKeyMappingHidden(k.command, want) end
+      if name == 'horn' and ZexM.SetKeyMappingHidden then ZexM.SetKeyMappingHidden(k.command, want) end
     end
   end
 end
@@ -128,7 +128,7 @@ local function nameOf(id)
 end
 local function apply(id)
   local name = nameOf(id)
-  if name and muted[name] then SixM.SetPlayerVoiceVolume(id, 0.0) end
+  if name and muted[name] then ZexM.SetPlayerVoiceVolume(id, 0.0) end
 end
 function ToggleMute(id)
   id = math.tointeger(tonumber(id) or 0) or 0
@@ -136,7 +136,7 @@ function ToggleMute(id)
   if not name then return Say(Text('mute_who'), 'error') end
   muted[name] = not muted[name] or nil
   SetResourceKvp(KVP, json.encode(next(muted) and muted or {}))
-  if muted[name] then SixM.SetPlayerVoiceVolume(id, 0.0) else SixM.SetPlayerVoiceVolume(id, nil) end
+  if muted[name] then ZexM.SetPlayerVoiceVolume(id, 0.0) else ZexM.SetPlayerVoiceVolume(id, nil) end
   Say(Text(muted[name] and 'muted' or 'unmuted', name))
 end
 RegisterCommand('mute', function(_, args) ToggleMute(args[1]) end, false)
@@ -154,11 +154,11 @@ end)
 -- One line in Settings > ZexM: each player makes the voices louder or softer. Kept on their PC. Only while the server has the voice.
 local START = math.floor((tonumber(Config.Volume) or 1.0) * 100 + 0.5)
 local offered = false
-local function setVoices(percent) SixM.SetVoiceVolume((tonumber(percent) or START) / 100) end
+local function setVoices(percent) ZexM.SetVoiceVolume((tonumber(percent) or START) / 100) end
 local function offer()
-  if offered or not SixM.AddSetting or SixM.GetVoiceState() == 'off' then return end
+  if offered or not ZexM.AddSetting or ZexM.GetVoiceState() == 'off' then return end
   offered = true
-  setVoices(SixM.AddSetting('voice_volume', Text('volume'), { min = 0, max = 200, step = 5, default = START }))
+  setVoices(ZexM.AddSetting('voice_volume', Text('volume'), { min = 0, max = 200, step = 5, default = START }))
 end
 setVoices(START)
 offer()

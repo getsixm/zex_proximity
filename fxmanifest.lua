@@ -6,7 +6,7 @@ lua54 'yes'
 
 name 'zex_proximity'
 description 'Voice chat with the players around you, radio and phone'
-version '1.0.7'
+version '1.0.8'
 
 -- The scripts written for pma-voice find their functions here.
 provide 'pma-voice'

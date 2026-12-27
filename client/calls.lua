@@ -8,7 +8,7 @@ RegisterNetEvent('zex_proximity:channel', function(kind, n, engine)
   if kind ~= 'radio' and kind ~= 'call' then return end
   if kind == 'radio' and Voice.radio ~= engine then ExecuteCommand('-zex_radio') end
   number[kind], Voice[kind] = n, engine
-  if engine ~= 0 then SixM.SetVoiceChannelVolume(engine, volume[kind]) end
+  if engine ~= 0 then ZexM.SetVoiceChannelVolume(engine, volume[kind]) end
   LocalPlayer.state:set(kind .. 'Channel', n, false)
   BindKeys()
   RefreshVoice()
@@ -29,7 +29,7 @@ local function setVolume(kind)
     v = tonumber(v)
     if not v then return end
     volume[kind] = math.max(0.0, math.min(2.0, v / 100))
-    if Voice[kind] ~= 0 then SixM.SetVoiceChannelVolume(Voice[kind], volume[kind]) end
+    if Voice[kind] ~= 0 then ZexM.SetVoiceChannelVolume(Voice[kind], volume[kind]) end
   end
 end
 exports('setRadioVolume', setVolume('radio'))

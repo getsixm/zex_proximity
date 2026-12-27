@@ -60,7 +60,7 @@ end
 -- Another HUD can draw it: exports.zex_proximity:GetVoice()
 exports('GetVoice', function()
   local r = Config.Ranges[Voice.range]
-  return { range = Voice.range, name = r.name, distance = r.distance, talking = Voice.talking ~= false, on = Voice.talking or nil, radio = Voice.radio ~= 0, call = Voice.call ~= 0, state = SixM.GetVoiceState() }
+  return { range = Voice.range, name = r.name, distance = r.distance, talking = Voice.talking ~= false, on = Voice.talking or nil, radio = Voice.radio ~= 0, call = Voice.call ~= 0, state = ZexM.GetVoiceState() }
 end)
 exports('SetRange', function(i) return SetRange(math.tointeger(tonumber(i) or 0) or 0) end)
 AddEventHandler('onClientResourceStart', function(name) if name == 'zex_hud' then shown = nil SetTimeout(1000, Refresh) end end)

@@ -27,10 +27,10 @@ local function put(src, kind, n)
   if before == n then return true end
   local old = rooms[kind][before]
   if old then
-    SixM.SetPlayerVoiceChannel(src, old.engine, nil)
+    ZexM.SetPlayerVoiceChannel(src, old.engine, nil)
     old.members[src] = nil
     if not next(old.members) then
-      SixM.SetVoiceChannelEffect(old.engine, 'none')
+      ZexM.SetVoiceChannelEffect(old.engine, 'none')
       used[old.engine], rooms[kind][before] = nil, nil
     end
   end
@@ -42,13 +42,13 @@ local function put(src, kind, n)
       room = { engine = free(), members = {} }
       if not room.engine then return false end
       rooms[kind][n] = room
-      SixM.SetVoiceChannelEffect(room.engine, k.effect)
+      ZexM.SetVoiceChannelEffect(room.engine, k.effect)
     end
     engine = room.engine
     -- Too early, before playerJoining: the engine does not know the voice of this player yet. The script reads false and asks again.
-    if not SixM.SetPlayerVoiceChannel(src, engine, 'both') then
+    if not ZexM.SetPlayerVoiceChannel(src, engine, 'both') then
       if not next(room.members) then
-        SixM.SetVoiceChannelEffect(engine, 'none')
+        ZexM.SetVoiceChannelEffect(engine, 'none')
         used[engine], rooms[kind][n] = nil, nil
       end
       SetState(src, kind .. 'Channel', 0)
@@ -125,7 +125,7 @@ AddEventHandler('playerDropped', function()
     if room then
       room.members[src] = nil
       if not next(room.members) then
-        SixM.SetVoiceChannelEffect(room.engine, 'none')
+        ZexM.SetVoiceChannelEffect(room.engine, 'none')
         used[room.engine], rooms[kind][n] = nil, nil
       end
     end

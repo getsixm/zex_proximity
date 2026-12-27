@@ -27,7 +27,7 @@ AddEventHandler('onResourceStart', function(name)
 end)
 
 if Active then
-  local ok = SixM.SetVoiceEnabled(true)
+  local ok = ZexM.SetVoiceEnabled(true)
   if not ok then print('^3zex_proximity: the voice is off on this server. Write "set 6m_voix 1" in config.cfg to open it.^7')
   elseif Config.HornKey and GetConvar('6m_voiture_script', '0') ~= '1' then
     print('^3zex_proximity: N talks, so the horn has no key on the keyboard. Write "set 6m_voiture_script 1" in config.cfg: it goes to the key of Config.HornKey.^7')
@@ -42,7 +42,7 @@ end
 local function give(src, i)
   local r = Config.Ranges[i]
   if not Active or not r then return end
-  SixM.SetPlayerVoiceRange(src, r.distance)
+  ZexM.SetPlayerVoiceRange(src, r.distance)
   SetState(src, 'proximity', { index = i, distance = r.distance, mode = r.name })
 end
 

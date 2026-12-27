@@ -2,7 +2,7 @@
 
 Talk to the players around you: whisper, talk or shout. The voice fades with the distance and comes from the side of the player who talks. The radio and the phone are ready for your other scripts. It needs no other resource, not even zexframework.
 
-A resource for [ZexM](https://getzexm.com) servers. Version `1.0.7`, the one that comes with ZexM 0.4.5. It is public and you can modify it: see [the license](#license).
+A resource for [ZexM](https://getzexm.com) servers. Version `1.0.8`, the one that comes with ZexM 0.4.6. It is public and you can modify it: see [the license](#license). What changed: [CHANGELOG](CHANGELOG.md).
 
 > [!WARNING]
 > The ZEX resources are still in beta. Names and settings can change between two versions.
